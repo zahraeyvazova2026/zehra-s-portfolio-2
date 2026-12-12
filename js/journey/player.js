@@ -38,24 +38,28 @@
       this.carryingBook = false;
     }
 
-    draw(context, x, groundY, direction, walking, timestamp, reducedMotion, celebrating, walkSpeed = 1) {
+    draw(context, x, groundY, direction, walking, timestamp, reducedMotion, celebrating, walkSpeed = 1, quality = "high") {
       if (direction) this.facing = direction < 0 ? -1 : 1;
 
       const pace = Math.max(.25, Math.min(1.3, walkSpeed));
       const phase = timestamp / 85 * pace;
       const step = reducedMotion ? 0 : walking ? Math.sin(phase) : 0;
-      const breath = reducedMotion ? 0 : Math.sin(timestamp / 470);
+      const breath = reducedMotion || quality === "low" ? 0 : Math.sin(timestamp / 470);
       const bob = walking && !reducedMotion ? Math.abs(Math.sin(phase)) * 2.2 : breath * .45;
-      const hop = celebrating && !reducedMotion ? Math.abs(Math.sin(timestamp / 115)) * 6 : 0;
+      const hop = celebrating && !reducedMotion && quality !== "low" ? Math.abs(Math.sin(timestamp / 115)) * 6 : 0;
       const anchorX = x - PLAYER_SIZE.width * (SCALE - 1) / 2;
       const top = groundY - PLAYER_SIZE.height * SCALE - bob - hop;
       const centerX = anchorX + PLAYER_SIZE.width * SCALE / 2;
 
-      const shadow = context.createRadialGradient(centerX, groundY - 2, 1, centerX, groundY - 2, 30);
-      shadow.addColorStop(0, "rgba(3, 5, 14, .43)");
-      shadow.addColorStop(.58, "rgba(3, 5, 14, .2)");
-      shadow.addColorStop(1, "rgba(3, 5, 14, 0)");
-      context.fillStyle = shadow;
+      if (quality === "high") {
+        const shadow = context.createRadialGradient(centerX, groundY - 2, 1, centerX, groundY - 2, 30);
+        shadow.addColorStop(0, "rgba(3, 5, 14, .43)");
+        shadow.addColorStop(.58, "rgba(3, 5, 14, .2)");
+        shadow.addColorStop(1, "rgba(3, 5, 14, 0)");
+        context.fillStyle = shadow;
+      } else {
+        context.fillStyle = "rgba(3, 5, 14, .3)";
+      }
       context.beginPath();
       context.ellipse(centerX, groundY - 2, 30, 7, 0, 0, Math.PI * 2);
       context.fill();
@@ -93,7 +97,7 @@
         context.lineCap = "round";
         context.lineJoin = "round";
         context.shadowColor = color;
-        context.shadowBlur = blur;
+        context.shadowBlur = quality === "high" ? blur : 0;
         context.beginPath();
         context.moveTo(points[0][0], points[0][1]);
         for (let index = 1; index < points.length; index += 1) {
@@ -228,7 +232,7 @@
           context.translate(42, bookY);
           context.rotate(-.08 + swing * .004);
           context.shadowColor = "rgba(2, 4, 12, .5)";
-          context.shadowBlur = 3;
+          context.shadowBlur = quality === "high" ? 3 : 0;
           context.fillStyle = COLORS.book;
           context.beginPath();
           context.roundRect(0, 0, 13, 19, 1.5);

@@ -1,4 +1,6 @@
 (() => {
+  const SCROLL_PER_LEVEL_VH = 220; // Tune how many viewport heights each chapter takes to explore.
+  const NO_PARTICLES = [];
   const game = document.querySelector("#journey-game");
   const hud = game && game.querySelector(".journey-game-hud");
   const canvas = document.querySelector("#journey-canvas");
@@ -20,6 +22,7 @@
     throw new Error("Journey game is missing required markup or game data.");
   }
   const gameMain = game.parentElement;
+  gameMain.style.height = `${100 + worlds.length * SCROLL_PER_LEVEL_VH}svh`;
   if (!Array.isArray(content.levels) || content.levels.length !== 4 || worlds.length !== content.levels.length || content.levels.some((level, index) => level.id !== worlds[index].id)) {
     throw new Error("Journey game content and world definitions must contain the same four levels in order.");
   }
@@ -71,9 +74,13 @@
   let viewHeight = 1;
   let pixelRatio = 1;
   let groundY = 1;
+  let journeyTop = 0;
   let currentCaption = "";
   let cameraX = 0;
   let lastFrameTime = 0;
+  let lastCanvasX = NaN;
+  let lastCanvasLevel = -1;
+  let lastCanvasQuality = "";
   let animationId = 0;
   let levelIndex = 0;
   let scrollTargetX = 130;
@@ -260,9 +267,12 @@
     const bounds = game.getBoundingClientRect();
     viewWidth = Math.max(1, bounds.width);
     viewHeight = Math.max(1, bounds.height);
+    journeyTop = gameMain.getBoundingClientRect().top + window.scrollY;
     captionSafeTop = hud.offsetTop + hud.offsetHeight + 12;
     captionBubbleNeedsMeasure = true;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    const quality = window.SiteQuality ? window.SiteQuality.level : "medium";
+    const maxPixelRatio = quality === "low" ? 1 : quality === "medium" ? 1.25 : 2;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
     groundY = viewHeight * .84;
     canvas.width = Math.round(viewWidth * pixelRatio);
     canvas.height = Math.round(viewHeight * pixelRatio);
@@ -272,7 +282,7 @@
   };
 
   const spawnCelebration = (worldX, worldY, colors) => {
-    if (reducedMotion) return;
+    if (reducedMotion || window.SiteQuality && window.SiteQuality.level === "low") return;
     for (let index = 0; index < 48; index += 1) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 65 + Math.random() * 210;
@@ -373,8 +383,11 @@
 
   const update = (timestamp, deltaSeconds) => {
     const viewportHeight = window.innerHeight || viewHeight;
-    const journeyTop = gameMain.getBoundingClientRect().top + window.scrollY;
-    const journeyProgress = clamp((window.scrollY - journeyTop) / viewportHeight, 0, worlds.length);
+    const journeyProgress = clamp(
+      (window.scrollY - journeyTop) / (viewportHeight * SCROLL_PER_LEVEL_VH / 100),
+      0,
+      worlds.length
+    );
     const previousLevelIndex = levelIndex;
     levelIndex = Math.min(Math.floor(journeyProgress), worlds.length - 1);
     levelProgress = journeyProgress >= worlds.length ? 1 : journeyProgress - levelIndex;
@@ -391,7 +404,6 @@
         : 0;
       finishScreen.hidden = !completed;
       finishScreen.setAttribute("aria-hidden", String(!completed));
-      updateActionPrompt();
 
       const achievementPosition = world.id === "sat"
         ? world.width * .52
@@ -425,26 +437,31 @@
       updateParticles(deltaSeconds);
     }
 
-    updateHud();
-    updateActionPrompt();
+    if (oldX !== state.playerX || previousLevelIndex !== levelIndex) {
+      updateHud();
+      updateActionPrompt();
+    }
   };
 
   const render = (timestamp) => {
     const world = currentWorld();
     const level = currentLevel();
+    const quality = window.SiteQuality ? window.SiteQuality.level : "medium";
     const time = reducedMotion ? 0 : timestamp;
+    const visualTime = quality === "low" ? 0 : quality === "medium" ? Math.floor(time / 33.333) * 33.333 : time;
     const scene = {
       width: viewWidth,
       height: viewHeight,
       pixelRatio,
+      quality,
       groundY,
       world,
       level,
       cameraX,
       playerX: state.playerX,
-      timestamp: time,
-      reducedMotion,
-      particles,
+      timestamp: visualTime,
+      reducedMotion: reducedMotion || quality === "low",
+      particles: quality === "low" ? NO_PARTICLES : particles,
       discoveredItems,
       activeItemId,
       activeItemElapsed: activeItemId ? timestamp - activeItemStartedAt : 0,
@@ -466,7 +483,8 @@
       time,
       reducedMotion,
       timestamp < celebrationUntil,
-      Math.min(1.25, Math.abs(state.velocityX) / 285)
+      Math.min(1.25, Math.abs(state.velocityX) / 285),
+      quality
     );
 
     const transitionFade = levelProgress < .05
@@ -483,10 +501,21 @@
   const frame = (timestamp) => {
     animationId = 0;
     if (document.hidden) return;
+    const quality = window.SiteQuality ? window.SiteQuality.level : "medium";
+    if (quality === "low" && lastFrameTime && timestamp - lastFrameTime < 1000 / 30) {
+      animationId = window.requestAnimationFrame(frame);
+      return;
+    }
     const deltaSeconds = lastFrameTime ? clamp((timestamp - lastFrameTime) / 1000, 0, .034) : 0;
     lastFrameTime = timestamp;
     update(timestamp, deltaSeconds);
-    render(timestamp);
+    if (quality !== "low" || state.playerX !== lastCanvasX || levelIndex !== lastCanvasLevel || quality !== lastCanvasQuality || Math.abs(state.velocityX) > 20) {
+      render(timestamp);
+      lastCanvasX = state.playerX;
+      lastCanvasLevel = levelIndex;
+      lastCanvasQuality = quality;
+    }
+    if (window.SiteQuality) window.SiteQuality.recordFrame(timestamp);
     animationId = window.requestAnimationFrame(frame);
   };
 
@@ -543,6 +572,10 @@
   });
 
   window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("qualitychange", () => {
+    particles.length = 0;
+    resizeCanvas();
+  });
   if (typeof ResizeObserver === "function") {
     const resizeObserver = new ResizeObserver(resizeCanvas);
     resizeObserver.observe(game);

@@ -24,7 +24,7 @@
   const getLightingLayer = (scene) => {
     const { width, height, groundY, world } = scene;
     const ratio = scene.pixelRatio || 1;
-    const key = `${world.id}:${width}:${height}:${groundY}:${ratio}`;
+    const key = `${world.id}:${width}:${height}:${groundY}:${ratio}:${scene.quality || "high"}`;
     if (lightingLayers.has(key)) return lightingLayers.get(key);
 
     const layer = typeof OffscreenCanvas === "function"
@@ -119,25 +119,37 @@
 
   const drawTheatreBackdrop = (context, scene) => {
     const { width, height, groundY } = scene;
-    const wall = context.createLinearGradient(0, 0, width * .18, groundY);
-    wall.addColorStop(0, "#120d1b");
-    wall.addColorStop(.48, "#35202d");
-    wall.addColorStop(1, "#1a1424");
-    context.fillStyle = wall;
+    let wallColor = "#120d1b";
+    if (scene.quality !== "low") {
+      const wall = context.createLinearGradient(0, 0, width * .18, groundY);
+      wall.addColorStop(0, "#120d1b");
+      wall.addColorStop(.48, "#35202d");
+      wall.addColorStop(1, "#1a1424");
+      wallColor = wall;
+    }
+    context.fillStyle = wallColor;
     context.fillRect(0, 0, width, groundY);
 
-    const curtain = context.createLinearGradient(0, 0, 0, groundY * .68);
-    curtain.addColorStop(0, "#67273b");
-    curtain.addColorStop(.28, "#421b2d");
-    curtain.addColorStop(1, "#1d1424");
-    context.fillStyle = curtain;
+    let curtainColor = "#421b2d";
+    if (scene.quality !== "low") {
+      const curtain = context.createLinearGradient(0, 0, 0, groundY * .68);
+      curtain.addColorStop(0, "#67273b");
+      curtain.addColorStop(.28, "#421b2d");
+      curtain.addColorStop(1, "#1d1424");
+      curtainColor = curtain;
+    }
+    context.fillStyle = curtainColor;
     context.fillRect(0, 0, width, groundY * .7);
 
-    const valance = context.createLinearGradient(0, 0, 0, groundY * .2);
-    valance.addColorStop(0, "#170e1b");
-    valance.addColorStop(.32, "#713147");
-    valance.addColorStop(1, "#341827");
-    context.fillStyle = valance;
+    let valanceColor = "#341827";
+    if (scene.quality !== "low") {
+      const valance = context.createLinearGradient(0, 0, 0, groundY * .2);
+      valance.addColorStop(0, "#170e1b");
+      valance.addColorStop(.32, "#713147");
+      valance.addColorStop(1, "#341827");
+      valanceColor = valance;
+    }
+    context.fillStyle = valanceColor;
     context.beginPath();
     context.moveTo(0, 0);
     context.lineTo(width, 0);
@@ -161,7 +173,7 @@
       context.strokeStyle = "rgba(255, 193, 159, .12)";
       context.lineWidth = 1.2;
       context.shadowColor = "rgba(255, 169, 141, .35)";
-      context.shadowBlur = 8;
+      context.shadowBlur = scene.quality === "high" ? 8 : 0;
       context.beginPath();
       context.moveTo(x - 12, groundY * .17);
       context.bezierCurveTo(x - 21, groundY * .34, x - 4, groundY * .48, x - 14, groundY * .67);
@@ -171,7 +183,7 @@
 
     const audienceColors = ["#100e19", "#17121c", "#211824", "#271c26", "#19141f"];
     context.save();
-    context.filter = "blur(1px)";
+    if (scene.quality === "high") context.filter = "blur(1px)";
     for (let row = 0; row < 2; row += 1) {
       const radius = row ? 17 : 14;
       const spacing = row ? 66 : 58;
@@ -200,18 +212,26 @@
     }
     context.restore();
 
-    const floor = context.createLinearGradient(0, groundY, 0, height);
-    floor.addColorStop(0, "#39272a");
-    floor.addColorStop(.16, "#2a1c24");
-    floor.addColorStop(1, "#130f1b");
-    context.fillStyle = floor;
+    let floorColor = "#2a1c24";
+    if (scene.quality !== "low") {
+      const floor = context.createLinearGradient(0, groundY, 0, height);
+      floor.addColorStop(0, "#39272a");
+      floor.addColorStop(.16, "#2a1c24");
+      floor.addColorStop(1, "#130f1b");
+      floorColor = floor;
+    }
+    context.fillStyle = floorColor;
     context.fillRect(0, groundY, width, height - groundY);
 
-    const front = context.createLinearGradient(0, groundY + 24, 0, groundY + 62);
-    front.addColorStop(0, "#513039");
-    front.addColorStop(.18, "#3a232c");
-    front.addColorStop(1, "#20151f");
-    context.fillStyle = front;
+    let frontColor = "#3a232c";
+    if (scene.quality !== "low") {
+      const front = context.createLinearGradient(0, groundY + 24, 0, groundY + 62);
+      front.addColorStop(0, "#513039");
+      front.addColorStop(.18, "#3a232c");
+      front.addColorStop(1, "#20151f");
+      frontColor = front;
+    }
+    context.fillStyle = frontColor;
     context.fillRect(0, groundY + 21, width, 38);
     context.fillStyle = "rgba(255, 210, 160, .42)";
     context.fillRect(0, groundY + 22, width, 1.5);
@@ -247,7 +267,7 @@
     const ratio = scene.pixelRatio || 1;
     const maxOffset = Math.max(0, world.width - width) * THEATRE_BACKDROP_PARALLAX;
     const backdropWidth = width + maxOffset;
-    const key = `${width}:${height}:${groundY}:${ratio}:${world.width}`;
+    const key = `${width}:${height}:${groundY}:${ratio}:${world.width}:${scene.quality || "high"}`;
     if (theatreLayers.has(key)) return theatreLayers.get(key);
     const layer = createLayerCanvas(backdropWidth, height, ratio);
     drawTheatreBackdrop(layer.context, { ...scene, width: backdropWidth });
@@ -606,6 +626,19 @@
 
   const SAT_FAR_PARALLAX = .2;
   const SAT_MID_PARALLAX = .4;
+  const SAT_CLOUDS = [
+    { offset: 85, y: .18, scale: .84, speed: 4 },
+    { offset: 430, y: .29, scale: 1.08, speed: 6 },
+    { offset: 860, y: .14, scale: .72, speed: 3 },
+    { offset: 1240, y: .24, scale: .96, speed: 5 }
+  ];
+  const SAT_CARS = [
+    { offset: 210, speed: 29, direction: 1, parallax: .56, color: "#E5534B", width: 178, lane: -192 },
+    { offset: 680, speed: 24, direction: -1, parallax: .68, color: "#2BB5A8", width: 166, lane: -154 },
+    { offset: 1160, speed: 35, direction: 1, parallax: .75, color: "#F2B84B", width: 182, lane: -192 },
+    { offset: 1650, speed: 22, direction: -1, parallax: .62, color: "#8B5A8C", width: 170, lane: -154 },
+    { offset: 2180, speed: 27, direction: 1, parallax: .8, color: "#F4F4F4", width: 176, lane: -192 }
+  ];
   const satSceneLayers = new Map();
   const getSatSceneLayers = (scene) => {
     const { width, height, groundY, world } = scene;
@@ -614,16 +647,20 @@
     const skyWidth = width + maxCameraX * .1;
     const farWidth = width + maxCameraX * SAT_FAR_PARALLAX;
     const midWidth = width + maxCameraX * SAT_MID_PARALLAX;
-    const key = `${width}:${height}:${groundY}:${ratio}:${world.width}`;
+    const key = `${width}:${height}:${groundY}:${ratio}:${world.width}:${scene.quality || "high"}`;
     if (satSceneLayers.has(key)) return satSceneLayers.get(key);
 
     const sky = createLayerCanvas(skyWidth, height, ratio);
-    const skyGradient = sky.context.createLinearGradient(0, 0, 0, groundY * .88);
-    skyGradient.addColorStop(0, "#83C9EA");
-    skyGradient.addColorStop(.62, "#B8E1F1");
-    skyGradient.addColorStop(.9, "#F6E2C2");
-    skyGradient.addColorStop(1, "#F3D3A3");
-    sky.context.fillStyle = skyGradient;
+    if (scene.quality === "low") {
+      sky.context.fillStyle = "#B8E1F1";
+    } else {
+      const skyGradient = sky.context.createLinearGradient(0, 0, 0, groundY * .88);
+      skyGradient.addColorStop(0, "#83C9EA");
+      skyGradient.addColorStop(.62, "#B8E1F1");
+      skyGradient.addColorStop(.9, "#F6E2C2");
+      skyGradient.addColorStop(1, "#F3D3A3");
+      sky.context.fillStyle = skyGradient;
+    }
     sky.context.fillRect(0, 0, skyWidth, height);
 
     const far = createLayerCanvas(farWidth, height, ratio);
@@ -797,17 +834,11 @@
 
   const drawSatClouds = (context, scene) => {
     const { width, cameraX, timestamp, reducedMotion } = scene;
-    const clouds = [
-      { offset: 85, y: scene.groundY * .18, scale: .84, speed: 4 },
-      { offset: 430, y: scene.groundY * .29, scale: 1.08, speed: 6 },
-      { offset: 860, y: scene.groundY * .14, scale: .72, speed: 3 },
-      { offset: 1240, y: scene.groundY * .24, scale: .96, speed: 5 }
-    ];
-    clouds.forEach((cloud, index) => {
+    SAT_CLOUDS.forEach((cloud, index) => {
       const drift = reducedMotion ? 0 : timestamp * cloud.speed / 1000;
       const loop = width + 280;
       const x = ((cloud.offset + drift - cameraX * .1) % loop + loop) % loop - 140;
-      const y = cloud.y;
+      const y = scene.groundY * cloud.y;
       if (x < -140 || x > width + 140) return;
       context.save();
       context.translate(x, y);
@@ -916,21 +947,14 @@
       context.fillRect(x, groundY - 191, 44, 5);
     }
 
-    const cars = [
-      { offset: 210, speed: 29, direction: 1, parallax: .56, color: "#E5534B", width: 178, y: groundY - 192 },
-      { offset: 680, speed: 24, direction: -1, parallax: .68, color: "#2BB5A8", width: 166, y: groundY - 154 },
-      { offset: 1160, speed: 35, direction: 1, parallax: .75, color: "#F2B84B", width: 182, y: groundY - 192 },
-      { offset: 1650, speed: 22, direction: -1, parallax: .62, color: "#8B5A8C", width: 170, y: groundY - 154 },
-      { offset: 2180, speed: 27, direction: 1, parallax: .8, color: "#F4F4F4", width: 176, y: groundY - 192 }
-    ];
-    cars.forEach((car) => {
+    SAT_CARS.forEach((car) => {
       const loopWidth = width + car.width * 2 + 200;
       const travel = car.offset + (reducedMotion ? 0 : timestamp * car.speed / 1000);
       const offset = ((travel - cameraX * car.parallax) % loopWidth + loopWidth) % loopWidth;
       const x = car.direction > 0
         ? offset - car.width - 100
         : width + 100 - ((travel + cameraX * car.parallax) % loopWidth + loopWidth) % loopWidth;
-      if (x + car.width > 0 && x < width) drawSatCar(context, car, x, car.y);
+      if (x + car.width > 0 && x < width) drawSatCar(context, car, x, groundY + car.lane);
     });
   };
 
@@ -1100,14 +1124,18 @@
     const maxCameraX = Math.max(0, world.width - width);
     const skyWidth = width + maxCameraX * .1;
     const buildingWidth = width + maxCameraX * .3;
-    const key = `${width}:${height}:${groundY}:${ratio}:${skyWidth}:${buildingWidth}`;
+    const key = `${width}:${height}:${groundY}:${ratio}:${skyWidth}:${buildingWidth}:${scene.quality || "high"}`;
     if (campusLayers.has(key)) return campusLayers.get(key);
 
     const sky = createLayerCanvas(skyWidth, height, ratio);
-    const skyGradient = sky.context.createLinearGradient(0, 0, 0, groundY);
-    skyGradient.addColorStop(0, "#7FC4E8");
-    skyGradient.addColorStop(1, "#B8DCEC");
-    sky.context.fillStyle = skyGradient;
+    if (scene.quality === "low") {
+      sky.context.fillStyle = "#B8DCEC";
+    } else {
+      const skyGradient = sky.context.createLinearGradient(0, 0, 0, groundY);
+      skyGradient.addColorStop(0, "#7FC4E8");
+      skyGradient.addColorStop(1, "#B8DCEC");
+      sky.context.fillStyle = skyGradient;
+    }
     sky.context.fillRect(0, 0, skyWidth, height);
 
     const building = createLayerCanvas(buildingWidth, height, ratio);
@@ -1421,15 +1449,19 @@
     const nearStarWidth = width + maxCameraX * .2;
     const hillWidth = width + maxCameraX * .3;
     const itemKey = scene.level.items.map((item) => `${item.id}:${item.position}`).join(",");
-    const key = `${width}:${height}:${groundY}:${ratio}:${skyWidth}:${farStarWidth}:${nearStarWidth}:${hillWidth}:${itemKey}`;
+    const key = `${width}:${height}:${groundY}:${ratio}:${skyWidth}:${farStarWidth}:${nearStarWidth}:${hillWidth}:${itemKey}:${scene.quality || "high"}`;
     if (personalLayers.has(key)) return personalLayers.get(key);
 
     const sky = createLayerCanvas(skyWidth, height, ratio);
-    const skyGradient = sky.context.createLinearGradient(0, 0, 0, groundY);
-    skyGradient.addColorStop(0, "#111226");
-    skyGradient.addColorStop(.58, "#1B1834");
-    skyGradient.addColorStop(1, "#29203F");
-    sky.context.fillStyle = skyGradient;
+    if (scene.quality === "low") {
+      sky.context.fillStyle = "#1B1834";
+    } else {
+      const skyGradient = sky.context.createLinearGradient(0, 0, 0, groundY);
+      skyGradient.addColorStop(0, "#111226");
+      skyGradient.addColorStop(.58, "#1B1834");
+      skyGradient.addColorStop(1, "#29203F");
+      sky.context.fillStyle = skyGradient;
+    }
     sky.context.fillRect(0, 0, skyWidth, height);
 
     const moon = createLayerCanvas(skyWidth, height, ratio);
@@ -1761,11 +1793,15 @@
     drawParallaxLayer(layers.hill, .3, layers.hillWidth);
     drawShootingStar(context, scene);
 
-    const path = context.createLinearGradient(0, groundY, 0, height);
-    path.addColorStop(0, "#302845");
-    path.addColorStop(.48, "#241D38");
-    path.addColorStop(1, "#171426");
-    context.fillStyle = path;
+    if (scene.quality === "low") {
+      context.fillStyle = "#241D38";
+    } else {
+      const path = context.createLinearGradient(0, groundY, 0, height);
+      path.addColorStop(0, "#302845");
+      path.addColorStop(.48, "#241D38");
+      path.addColorStop(1, "#171426");
+      context.fillStyle = path;
+    }
     context.fillRect(0, groundY, width, height - groundY);
     context.fillStyle = "rgba(179, 157, 213, .72)";
     context.fillRect(0, groundY, width, 2);
@@ -1907,11 +1943,15 @@
 
   const drawCampusPath = (context, scene) => {
     const { width, height, groundY, cameraX, world } = scene;
-    const path = context.createLinearGradient(0, groundY, 0, height);
-    path.addColorStop(0, "#C8C1B4");
-    path.addColorStop(.72, "#BBB4A6");
-    path.addColorStop(1, "#A9A294");
-    context.fillStyle = path;
+    if (scene.quality === "low") {
+      context.fillStyle = "#BBB4A6";
+    } else {
+      const path = context.createLinearGradient(0, groundY, 0, height);
+      path.addColorStop(0, "#C8C1B4");
+      path.addColorStop(.72, "#BBB4A6");
+      path.addColorStop(1, "#A9A294");
+      context.fillStyle = path;
+    }
     context.fillRect(0, groundY, width, height - groundY);
 
     const tileWidth = 82;
@@ -1992,25 +2032,19 @@
 
     context.save();
     context.globalAlpha = .86;
-    context.filter = "blur(1px)";
-    const foregroundProps = [
-      { x: world.width * .31, draw: drawBench },
-      { x: world.width * .57, draw: drawBush },
-      { x: world.width * .82, draw: drawLamp }
-    ];
-    foregroundProps.forEach((prop) => {
-      const x = prop.x - cameraX * 1.3;
-      if (x > -180 && x < width + 180) prop.draw(x);
-    });
+    if (scene.quality === "high") context.filter = "blur(1px)";
+    const benchX = world.width * .31 - cameraX * 1.3;
+    const bushX = world.width * .57 - cameraX * 1.3;
+    const lampX = world.width * .82 - cameraX * 1.3;
+    if (benchX > -180 && benchX < width + 180) drawBench(benchX);
+    if (bushX > -180 && bushX < width + 180) drawBush(bushX);
+    if (lampX > -180 && lampX < width + 180) drawLamp(lampX);
     context.restore();
   };
 
   const render = (context, scene) => {
     const { width, height, groundY, world, level, cameraX, playerX, timestamp, reducedMotion } = scene;
-    const sky = context.createLinearGradient(0, 0, 0, groundY);
-    sky.addColorStop(0, world.top);
-    sky.addColorStop(1, world.bottom);
-    context.fillStyle = sky;
+    context.fillStyle = world.top;
     context.fillRect(0, 0, width, height);
 
     if (world.id === "theatre") drawTheatre(context, scene);
@@ -2019,10 +2053,14 @@
     if (world.id === "personal") drawPersonal(context, scene);
 
     if (world.id !== "theatre" && world.id !== "sat") {
-      const floor = context.createLinearGradient(0, groundY, 0, height);
-      floor.addColorStop(0, world.ground);
-      floor.addColorStop(1, "#080b1a");
-      context.fillStyle = floor;
+      if (scene.quality === "low") {
+        context.fillStyle = world.ground;
+      } else {
+        const floor = context.createLinearGradient(0, groundY, 0, height);
+        floor.addColorStop(0, world.ground);
+        floor.addColorStop(1, "#080b1a");
+        context.fillStyle = floor;
+      }
       context.fillRect(0, groundY, width, height - groundY);
       context.fillStyle = world.accent;
       context.globalAlpha = .85;
@@ -2082,7 +2120,7 @@
 
     if (world.id === "university") drawCampusLabel(context, scene);
 
-    context.drawImage(getLightingLayer(scene), 0, 0, width, height);
+    if (scene.quality === "high") context.drawImage(getLightingLayer(scene), 0, 0, width, height);
 
     if (scene.particles.length) {
       context.save();

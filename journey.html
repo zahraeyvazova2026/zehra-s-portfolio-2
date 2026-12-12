@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#080b1a">
   <meta name="description" content="Explore Zehra Eyvazova's story in an interactive 2D journey game.">
   <title>Play my journey | Zehra Eyvazova</title>
+  <script src="js/quality.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/cosmic.css">
   <link rel="stylesheet" href="css/journey.css">
@@ -46,6 +47,7 @@
         <button class="journey-game-restart" id="game-restart" type="button" aria-label="Restart journey">↻</button>
       </div>
       <p class="journey-game-controls">Scroll down / swipe up to move forward <span>·</span> Scroll up / swipe down to retrace your journey</p>
+      <output class="journey-debug" id="journey-debug" hidden aria-live="off"></output>
       <p class="journey-game-action" id="game-action" aria-live="polite" hidden></p>
       <div class="journey-game-finish" id="game-finish" hidden>
         <strong>Journey complete</strong>

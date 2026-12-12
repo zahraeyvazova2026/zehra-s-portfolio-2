@@ -763,51 +763,6 @@
   background: rgba(166, 107, 255, .13);
 }
 
-.about-github {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(165, 177, 204, .22);
-  border-radius: 50%;
-  color: #a5b1cc;
-  transition: transform .2s ease, border-color .2s ease, color .2s ease;
-}
-
-.about-github:hover {
-  transform: translateY(-2px);
-  border-color: var(--cyan);
-  color: var(--cyan);
-}
-
-.about-github svg {
-  width: 17px;
-  height: 17px;
-  fill: currentColor;
-}
-
-.about-github-group {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.about-github-username {
-  color: #a5b1cc;
-  font-size: .7rem;
-  transition: color .2s ease;
-}
-
-.about-github-username:hover,
-.about-github-username:focus-visible {
-  color: var(--cyan);
-}
-
-.about-footer {
-  margin-top: 10px;
-}
-
 .about-intro-copy > * {
   opacity: 0;
   transform: translateY(15px);
