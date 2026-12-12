@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap");
+
 :root {
   color-scheme: dark;
   --navy: #07111f;
@@ -9,8 +11,9 @@
   --muted: #9aadc2;
   --blue: #387bff;
   --cyan: #45e2ee;
-  --mono: "DM Mono", Consolas, monospace;
-  --sans: "Manrope", "Segoe UI", sans-serif;
+  --mono: "DM Sans", "Segoe UI", sans-serif;
+  --sans: "DM Sans", "Segoe UI", sans-serif;
+  --heading: "Syne", "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -86,6 +89,7 @@ button { font: inherit; }
 .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { line-height: 1.13; }
+h1, h2, h3 { font-family: var(--heading); }
 h1 { margin-bottom: 25px; font-size: clamp(3.2rem, 6.4vw, 5.6rem); font-weight: 600; letter-spacing: -.075em; }
 .gradient-text { color: transparent; background: linear-gradient(100deg, #f1f7ff 3%, #78b6ff 50%, var(--cyan) 100%); background-clip: text; -webkit-background-clip: text; }
 .hero-intro { max-width: 450px; margin-bottom: 31px; color: var(--muted); font-size: 1.03rem; }

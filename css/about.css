@@ -573,6 +573,131 @@
   text-shadow: 0 0 18px rgba(255, 101, 200, .25);
 }
 
+.about-contact {
+  padding-block: 43px 42px;
+  border-bottom: 1px solid rgba(165, 177, 204, .15);
+}
+
+.about-contact .about-section-heading {
+  margin-bottom: 22px;
+}
+
+.contact-subtitle {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.7;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 112px;
+  align-items: center;
+  gap: 16px;
+  padding: 21px;
+  border: 1px solid rgba(165, 177, 204, .17);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(166, 107, 255, .12), transparent 46%),
+    linear-gradient(135deg, rgba(16, 22, 43, .9), rgba(8, 11, 26, .78));
+  box-shadow: inset 0 1px rgba(241, 244, 255, .035);
+  transition: transform .26s ease, border-color .26s ease, box-shadow .26s ease;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  border-color: rgba(50, 230, 224, .48);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .2), 0 0 25px rgba(50, 230, 224, .08), 0 0 22px rgba(166, 107, 255, .07);
+  transform: translateY(-3px);
+}
+
+.contact-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(50, 230, 224, .25);
+  border-radius: 13px;
+  background: rgba(50, 230, 224, .06);
+  color: var(--cyan);
+  transition: border-color .26s ease, background .26s ease, color .26s ease;
+}
+
+.contact-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.contact-icon-github {
+  border-color: rgba(166, 107, 255, .3);
+  background: rgba(166, 107, 255, .08);
+  color: #d3b8ff;
+}
+
+.contact-icon-github svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.contact-card:hover .contact-icon,
+.contact-card:focus-visible .contact-icon {
+  border-color: rgba(50, 230, 224, .55);
+  background: rgba(50, 230, 224, .12);
+  color: #8af5ef;
+}
+
+.contact-card-copy {
+  display: block;
+  min-width: 0;
+}
+
+.contact-card-label,
+.contact-card-value {
+  display: block;
+}
+
+.contact-card-label {
+  margin-bottom: 5px;
+  color: var(--cyan);
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.contact-card-value {
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.contact-card-arrow {
+  margin-left: auto;
+  color: #9daac5;
+  font-size: 1rem;
+  transition: color .22s ease, transform .22s ease;
+}
+
+.contact-card:hover .contact-card-arrow,
+.contact-card:focus-visible .contact-card-arrow {
+  color: var(--cyan);
+  transform: translate(2px, -2px);
+}
+
 .about-cta {
   display: flex;
   align-items: center;
@@ -660,6 +785,23 @@
   width: 17px;
   height: 17px;
   fill: currentColor;
+}
+
+.about-github-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.about-github-username {
+  color: #a5b1cc;
+  font-size: .7rem;
+  transition: color .2s ease;
+}
+
+.about-github-username:hover,
+.about-github-username:focus-visible {
+  color: var(--cyan);
 }
 
 .about-footer {
@@ -871,6 +1013,20 @@
     font-size: 1.8rem;
   }
 
+  .about-contact {
+    padding-block: 34px 32px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .contact-card {
+    min-height: 94px;
+    padding: 17px;
+  }
+
   .about-timeline {
     gap: 10px;
     padding-left: 24px;
@@ -965,7 +1121,9 @@
   .timeline-card,
   .doing-card,
   .hobby-card,
-  .about-cta > * {
+  .about-cta > *,
+  .contact-card,
+  .contact-card:hover {
     opacity: 1;
     transform: none;
     transition: none;
