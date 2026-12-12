@@ -1,0 +1,416 @@
+body.cosmic-home,
+body.cosmic-about,
+body.cosmic-projects,
+body.cosmic-journey {
+  --navy: #080b1a;
+  --navy-deep: #080b1a;
+  --panel: #10162b;
+  --panel-light: #17113b;
+  --line: rgba(165, 177, 204, .16);
+  --text: #f1f4ff;
+  --muted: #a5b1cc;
+  --blue: #246bfd;
+  --cyan: #32e6e0;
+  --violet: #a66bff;
+  --pink: #ff65c8;
+  position: relative;
+  min-height: 100vh;
+  min-width: 0;
+  background-color: var(--navy);
+  color: var(--text);
+}
+
+body.cosmic-home::before,
+body.cosmic-about::before,
+body.cosmic-projects::before,
+body.cosmic-journey::before {
+  z-index: 0;
+  background: none;
+  mask-image: none;
+}
+
+.cosmic-home .page-glow,
+.cosmic-about .page-glow,
+.cosmic-projects .page-glow,
+.cosmic-journey .page-glow {
+  display: none;
+}
+
+.cosmic-atmosphere {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 17% 18%, rgba(36, 107, 253, .13), transparent 34%),
+    radial-gradient(ellipse at 84% 21%, rgba(166, 107, 255, .13), transparent 36%),
+    radial-gradient(ellipse at 62% 86%, rgba(50, 230, 224, .08), transparent 34%),
+    linear-gradient(145deg, #080b1a 3%, #10162b 52%, #080b1a 100%);
+  background-attachment: fixed;
+}
+
+.cosmic-atmosphere::before,
+.cosmic-atmosphere::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.cosmic-atmosphere::before {
+  opacity: .48;
+  background-image:
+    radial-gradient(1px 1px at 8% 17%, rgba(241, 244, 255, .8) 99%, transparent),
+    radial-gradient(1px 1px at 19% 73%, rgba(50, 230, 224, .8) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 36% 39%, rgba(241, 244, 255, .75) 99%, transparent),
+    radial-gradient(1px 1px at 58% 12%, rgba(166, 107, 255, .85) 99%, transparent),
+    radial-gradient(1px 1px at 72% 61%, rgba(241, 244, 255, .7) 99%, transparent),
+    radial-gradient(1px 1px at 89% 36%, rgba(50, 230, 224, .75) 99%, transparent),
+    radial-gradient(1px 1px at 93% 82%, rgba(241, 244, 255, .8) 99%, transparent);
+  background-size: 100% 100%;
+  animation: star-drift 42s ease-in-out infinite alternate;
+}
+
+.cosmic-atmosphere::after {
+  background: radial-gradient(520px circle at var(--pointer-x, 52%) var(--pointer-y, 32%), rgba(166, 107, 255, .12), transparent 72%);
+  transition: opacity .3s ease;
+}
+
+.cosmic-home .ambient-light,
+.cosmic-about .ambient-light {
+  position: absolute;
+  width: min(44vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(115px);
+  opacity: .12;
+  animation: nebula-drift 28s ease-in-out infinite alternate;
+}
+
+.ambient-light-one {
+  top: -19%;
+  left: -12%;
+  background: var(--violet);
+}
+
+.ambient-light-two {
+  top: 28%;
+  right: -17%;
+  background: var(--blue);
+  animation-delay: -9s;
+}
+
+.ambient-light-three {
+  bottom: -34%;
+  left: 36%;
+  background: var(--cyan);
+  opacity: .08 !important;
+  animation-delay: -16s;
+}
+
+.cosmic-home .site-header,
+.cosmic-about .site-header,
+.cosmic-projects .site-header,
+.cosmic-journey .site-header {
+  position: fixed;
+  z-index: 50;
+  top: 18px;
+  left: 50%;
+  width: min(1240px, calc(100% - 56px));
+  min-height: 68px;
+  padding: 8px 20px;
+  border: 1px solid rgba(165, 177, 204, .17);
+  border-radius: 16px;
+  background: rgba(16, 22, 43, .76);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, .24), inset 0 1px rgba(241, 244, 255, .04);
+  backdrop-filter: blur(22px) saturate(145%);
+  transform: translateX(-50%);
+}
+
+.cosmic-home .site-header .brand,
+.cosmic-about .site-header .brand,
+.cosmic-projects .site-header .brand,
+.cosmic-journey .site-header .brand {
+  color: var(--text);
+}
+
+.cosmic-home .site-nav,
+.cosmic-about .site-nav,
+.cosmic-projects .site-nav,
+.cosmic-journey .site-nav {
+  height: auto;
+  gap: clamp(16px, 2.2vw, 29px);
+}
+
+.cosmic-home .site-nav a,
+.cosmic-about .site-nav a,
+.cosmic-projects .site-nav a,
+.cosmic-journey .site-nav a {
+  color: var(--muted);
+}
+
+.cosmic-home .site-nav a:hover,
+.cosmic-home .site-nav a[aria-current="page"],
+.cosmic-about .site-nav a:hover,
+.cosmic-about .site-nav a[aria-current="page"],
+.cosmic-projects .site-nav a:hover,
+.cosmic-projects .site-nav a[aria-current="page"],
+.cosmic-journey .site-nav a:hover,
+.cosmic-journey .site-nav a[aria-current="page"] {
+  color: var(--text);
+}
+
+.cosmic-home .site-nav a:not(.nav-contact)::after,
+.cosmic-about .site-nav a:not(.nav-contact)::after,
+.cosmic-projects .site-nav a:not(.nav-contact)::after,
+.cosmic-journey .site-nav a:not(.nav-contact)::after {
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+}
+
+.cosmic-home .site-nav .nav-contact,
+.cosmic-about .site-nav .nav-contact,
+.cosmic-projects .site-nav .nav-contact,
+.cosmic-journey .site-nav .nav-contact {
+  border-color: rgba(165, 177, 204, .2);
+  background: rgba(241, 244, 255, .035);
+  color: var(--text);
+}
+
+.cosmic-home .site-nav .nav-contact:hover,
+.cosmic-about .site-nav .nav-contact:hover,
+.cosmic-projects .site-nav .nav-contact:hover,
+.cosmic-journey .site-nav .nav-contact:hover {
+  border-color: rgba(50, 230, 224, .48);
+  background: rgba(50, 230, 224, .06);
+}
+
+.cosmic-home .site-nav .nav-journey,
+.cosmic-about .site-nav .nav-journey,
+.cosmic-projects .site-nav .nav-journey,
+.cosmic-journey .site-nav .nav-journey {
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(50, 230, 224, .7);
+  background: linear-gradient(110deg, var(--blue), var(--cyan));
+  color: #080b1a;
+  box-shadow: 0 7px 22px rgba(36, 107, 253, .19);
+}
+
+.cosmic-home .site-nav .nav-journey::after,
+.cosmic-about .site-nav .nav-journey::after,
+.cosmic-projects .site-nav .nav-journey::after,
+.cosmic-journey .site-nav .nav-journey::after {
+  display: none;
+}
+
+.cosmic-home .site-nav .nav-journey:hover,
+.cosmic-about .site-nav .nav-journey:hover,
+.cosmic-projects .site-nav .nav-journey:hover,
+.cosmic-journey .site-nav .nav-journey:hover {
+  color: #080b1a;
+  box-shadow: 0 9px 28px rgba(50, 230, 224, .25);
+}
+
+.cosmic-home .menu-toggle,
+.cosmic-about .menu-toggle,
+.cosmic-projects .menu-toggle,
+.cosmic-journey .menu-toggle {
+  border-color: rgba(165, 177, 204, .21);
+  background: rgba(241, 244, 255, .035);
+}
+
+.cosmic-home .menu-toggle span,
+.cosmic-about .menu-toggle span,
+.cosmic-projects .menu-toggle span,
+.cosmic-journey .menu-toggle span {
+  background: var(--text);
+}
+
+.cosmic-home .site-footer,
+.cosmic-about .site-footer,
+.cosmic-projects .site-footer,
+.cosmic-journey .site-footer {
+  position: relative;
+  z-index: 1;
+  border-color: rgba(165, 177, 204, .14);
+}
+
+.cosmic-home .site-footer p,
+.cosmic-home .back-top,
+.cosmic-about .site-footer p,
+.cosmic-about .back-top,
+.cosmic-projects .site-footer p,
+.cosmic-projects .back-top,
+.cosmic-journey .site-footer p,
+.cosmic-journey .back-top {
+  color: #8793ad;
+}
+
+.cosmic-home .back-top:hover,
+.cosmic-about .back-top:hover,
+.cosmic-projects .back-top:hover,
+.cosmic-journey .back-top:hover {
+  color: var(--cyan);
+}
+
+.cosmic-home .gradient-text,
+.cosmic-about .gradient-text,
+.cosmic-projects .gradient-text,
+.cosmic-journey .gradient-text {
+  color: transparent;
+  background: linear-gradient(112deg, var(--cyan) 2%, #8cc9ff 38%, var(--violet) 70%, var(--pink) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.cosmic-home :focus-visible,
+.cosmic-about :focus-visible,
+.cosmic-projects :focus-visible,
+.cosmic-journey :focus-visible {
+  outline-color: var(--cyan);
+  outline-offset: 4px;
+}
+
+@keyframes nebula-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(.96); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.05); }
+}
+
+@keyframes star-drift {
+  from { opacity: .3; transform: translateY(0); }
+  to { opacity: .58; transform: translateY(-9px); }
+}
+
+@media (max-width: 700px) {
+  .cosmic-home .site-header,
+  .cosmic-about .site-header,
+  .cosmic-projects .site-header,
+  .cosmic-journey .site-header {
+    top: 11px;
+    width: calc(100% - 28px);
+    min-height: 60px;
+    padding: 8px 13px;
+    border-radius: 14px;
+  }
+
+  .cosmic-home .menu-toggle,
+  .cosmic-about .menu-toggle,
+  .cosmic-projects .menu-toggle,
+  .cosmic-journey .menu-toggle {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid rgba(165, 177, 204, .21);
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .cosmic-home .site-nav,
+  .cosmic-about .site-nav,
+  .cosmic-projects .site-nav,
+  .cosmic-journey .site-nav {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    left: 0;
+    display: flex;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    padding: 12px;
+    border: 1px solid rgba(165, 177, 204, .18);
+    border-radius: 14px;
+    background: rgba(16, 22, 43, .96);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .38);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-7px);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+
+  .cosmic-home .site-nav.is-open,
+  .cosmic-about .site-nav.is-open,
+  .cosmic-projects .site-nav.is-open,
+  .cosmic-journey .site-nav.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .cosmic-home .site-nav a,
+  .cosmic-about .site-nav a,
+  .cosmic-projects .site-nav a,
+  .cosmic-journey .site-nav a {
+    padding: 11px 9px;
+    border-radius: 7px;
+  }
+
+  .cosmic-home .site-nav a:not(.nav-contact)::after,
+  .cosmic-about .site-nav a:not(.nav-contact)::after,
+  .cosmic-projects .site-nav a:not(.nav-contact)::after,
+  .cosmic-journey .site-nav a:not(.nav-contact)::after {
+    display: none;
+  }
+
+  .cosmic-home .site-nav a:hover,
+  .cosmic-home .site-nav a[aria-current="page"],
+  .cosmic-about .site-nav a:hover,
+  .cosmic-about .site-nav a[aria-current="page"] {
+    background: rgba(241, 244, 255, .045);
+  }
+
+  .cosmic-projects .site-nav a:hover,
+  .cosmic-projects .site-nav a[aria-current="page"],
+  .cosmic-journey .site-nav a:hover,
+  .cosmic-journey .site-nav a[aria-current="page"] {
+    background: rgba(241, 244, 255, .045);
+  }
+
+  .cosmic-home .site-nav .nav-contact,
+  .cosmic-about .site-nav .nav-contact,
+  .cosmic-projects .site-nav .nav-contact,
+  .cosmic-journey .site-nav .nav-contact {
+    margin-top: 3px;
+    padding: 10px;
+  }
+
+  .cosmic-home .site-nav .nav-journey,
+  .cosmic-about .site-nav .nav-journey,
+  .cosmic-projects .site-nav .nav-journey,
+  .cosmic-journey .site-nav .nav-journey {
+    justify-content: center;
+    margin-top: 5px;
+    padding: 12px;
+  }
+
+  .cosmic-home .site-footer,
+  .cosmic-about .site-footer,
+  .cosmic-projects .site-footer,
+  .cosmic-journey .site-footer {
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-atmosphere::before,
+  .cosmic-home .ambient-light,
+  .cosmic-about .ambient-light {
+    animation: none;
+  }
+
+  .cosmic-atmosphere::after {
+    transition: none;
+  }
+
+  .cosmic-home .site-nav,
+  .cosmic-about .site-nav,
+  .cosmic-projects .site-nav,
+  .cosmic-journey .site-nav {
+    transition: none;
+  }
+}

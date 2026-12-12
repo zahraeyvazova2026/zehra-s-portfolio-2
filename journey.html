@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b1a">
+  <meta name="description" content="Scroll through Zehra Eyvazova's game-inspired resume and learning journey.">
+  <title>Play my journey | Zehra Eyvazova</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cosmic.css">
+  <link rel="stylesheet" href="css/journey.css">
+  <link rel="stylesheet" href="css/cosmic-pages.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/journey/player.js" defer></script>
+  <script src="js/journey/levels.js" defer></script>
+  <script src="js/journey/content.js" defer></script>
+  <script src="js/journey/game.js" defer></script>
+</head>
+<body class="cosmic-journey">
+  <div class="page-glow" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Zehra Eyvazova home"><span class="brand-mark">Z</span><span>ZEHRA<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a class="nav-contact" href="about.html#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      <a class="nav-journey" href="journey.html" aria-current="page"><span aria-hidden="true">▶</span> Play my journey</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="journey-intro section-shell" id="journey-top">
+      <p class="eyebrow"><span class="status-dot"></span> A SCROLL-DRIVEN GAME RESUME</p>
+      <h1>One life.<br><span class="gradient-text">Many levels.</span></h1>
+      <p>Scroll through the places and projects that shape my story. Each world is a different chapter.</p>
+      <a class="scroll-start-hint" id="scroll-hint" href="#journey-experience"><span>Scroll down to begin</span><span class="hint-arrow" aria-hidden="true">↓</span></a>
+      <button class="button button-primary resume-toggle intro-resume-toggle" id="resume-toggle" type="button" aria-expanded="false" aria-controls="resume-content">Skip game — read my resume <span aria-hidden="true">↓</span></button>
+    </section>
+
+    <div class="journey-experience" id="journey-experience">
+      <div class="journey-stage">
+        <canvas id="journey-canvas" aria-hidden="true"></canvas>
+        <div class="journey-hud">
+          <div class="hud-row">
+            <div>
+              <p class="hud-overline" id="hud-level-number">LEVEL 01 / 06</p>
+              <h2 class="hud-level-name" id="hud-level-name">Music School</h2>
+            </div>
+            <div class="hud-side">
+              <span class="hud-count" id="hud-count">0 / 11 items</span>
+              <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on"><span aria-hidden="true">♪</span> <span id="sound-label">Sound off</span></button>
+            </div>
+          </div>
+          <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Journey scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="scroll-progress-fill"></span>
+          </div>
+        </div>
+        <aside class="active-level-card" id="active-level-card" aria-live="polite" aria-atomic="true"></aside>
+        <aside class="journey-caption" id="journey-caption" aria-live="polite" aria-atomic="true" aria-hidden="true">
+          <span id="journey-caption-text"></span>
+          <span class="journey-score-badge" id="journey-score-badge" hidden></span>
+        </aside>
+        <aside class="journey-item-card" id="journey-item-card" aria-live="polite" aria-atomic="true" aria-hidden="true">
+          <p class="eyebrow" id="item-level-label"></p>
+          <h2 id="item-title"></h2>
+          <ul id="item-facts"></ul>
+          <p id="item-description"></p>
+        </aside>
+        <aside class="journey-contact-card" id="journey-contact-card" aria-labelledby="contact-card-title" hidden>
+          <p class="eyebrow">FINAL LEVEL / GET IN TOUCH</p>
+          <h2 id="contact-card-title">The next chapter is open.</h2>
+          <a class="github-link" id="github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+            <span id="github-label">[EDIT ME: add your GitHub profile URL]</span><span aria-hidden="true">↗</span>
+          </a>
+          <a class="email-link" id="email-link" hidden></a>
+          <a class="button button-primary" href="index.html">Back to home <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <div class="journey-levels" id="journey-levels" aria-hidden="true"></div>
+      <div class="journey-end-spacer" aria-hidden="true"></div>
+    </div>
+
+    <section class="resume-section section-shell">
+      <p class="eyebrow">A NON-GAME VERSION</p>
+      <h2>Prefer to read?</h2>
+      <p class="resume-lead">The complete resume text is available here whenever you are ready.</p>
+      <div class="resume-content visually-hidden" id="resume-content" tabindex="-1"></div>
+    </section>
+    <p class="journey-status visually-hidden" id="journey-status" aria-live="polite"></p>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand" href="index.html"><span class="brand-mark">Z</span><span>ZEHRA<span class="brand-dot">.</span></span></a>
+    <p>Designed and built as a SITE 1101 project.</p>
+    <a class="back-top" href="#journey-top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
