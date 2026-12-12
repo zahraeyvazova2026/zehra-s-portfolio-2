@@ -1,116 +1,73 @@
 (() => {
+  // Use "hud" for a fixed chapter caption and "bubble" for nearby object captions.
+  // Bubble anchors are offsets from an object's groundline unless they set origin: "canvas".
   window.JOURNEY_CONTENT = {
     levels: [
       {
-        id: "music-school",
-        title: "Music School",
-        facts: [
-          "Music School No. 15 named after Rauf Hajiyev",
-          "Piano",
-          "7 years"
-        ],
-        note: "[EDIT ME: what music meant to me]",
-        captions: [
-          { id: "music-sat-study", text: "I study for the SAT" }
-        ],
-        items: [
+        id: "theatre",
+        captionMode: "bubble",
+        title: "Music School / Theatre",
+        signTitle: "7 Years of Piano Education",
+        signDetail: "Music School No. 15 named after Rauf Hajiyev",
+        captionObjects: [
           {
             id: "piano",
-            title: "Piano",
-            icon: "piano",
-            position: .72,
-            facts: [
-              "Music School No. 15 named after Rauf Hajiyev",
-              "Piano",
-              "7 years"
-            ],
-            description: "[EDIT ME: what music meant to me]"
-          },
-          {
-            id: "sat-study-book",
-            title: "SAT Study Book",
-            icon: "book",
-            position: .87,
-            carryBook: true,
-            hideWhenCollected: true,
-            facts: [],
-            description: "[EDIT ME: add a short note about SAT study]"
+            caption: "7 Years of Piano Education · Music School No. 15 named after Rauf Hajiyev",
+            position: 740 / 2700,
+            parallax: .9,
+            anchor: { x: 112, y: -195 }
           }
         ]
       },
       {
         id: "sat",
-        title: "SAT",
-        facts: [],
-        note: "",
-        captions: [
-          { id: "sat-study", text: "I study for the SAT" },
-          { id: "sat-score", text: "I scored 1550", badge: "1550" }
-        ],
-        items: []
+        captionMode: "bubble",
+        title: "SAT Journey",
+        achievement: "I SCORED 1550!",
+        carriesBook: true,
+        captionObjects: [
+          {
+            id: "sat-study",
+            caption: "I study for the SAT",
+            position: .2,
+            anchor: { x: 70, y: -137 }
+          },
+          {
+            id: "sat-score",
+            captionKey: "achievement",
+            position: .4,
+            anchor: { x: 0, y: -233 }
+          }
+        ]
       },
       {
-        id: "ada-university",
+        id: "university",
+        captionMode: "hud",
         title: "ADA University",
-        facts: [
-          "ADA University",
-          "Computer Science",
-          "2026 intake"
-        ],
-        note: "",
-        captions: [
-          { id: "ada-acceptance", text: "I have been accepted to the CS major at ADA University" },
-          { id: "ada-program", text: "Computer Science, class of 2026 intake" },
-          { id: "ada-excitement", text: "[EDIT ME: what excites me about CS]" }
-        ],
-        items: []
+        achievement: "I GOT ACCEPTED TO ADA UNIVERSITY!",
+        program: "Computer Science"
       },
       {
-        id: "projects",
-        title: "Projects",
-        facts: [],
-        note: "[EDIT ME: add a short projects introduction]",
-        captions: [
-          { id: "projects-highlight", text: "[EDIT ME: project highlight]" }
-        ],
+        id: "personal",
+        captionMode: "bubble",
+        title: "Skills & Hobbies",
+        exitCaption: "Thanks for walking with me.",
+        // Edit the order, labels, or captions here; positions are fractions of the level width.
         items: [
-          { id: "project-one", title: "Project 1", icon: "project", glyph: "01", position: .2, facts: [], description: "[EDIT ME: add an accurate description of Project 1]" },
-          { id: "hour-of-code", title: "Hour of Code", icon: "project", glyph: "</>", position: .51, facts: [], description: "[EDIT ME: add an accurate description of Hour of Code]" },
-          { id: "robotics", title: "Robotics", icon: "project", glyph: "+", position: .82, facts: [], description: "[EDIT ME: add an accurate description of Robotics]" }
-        ]
-      },
-      {
-        id: "skills",
-        title: "Skills",
-        facts: [],
-        note: "[EDIT ME: add a short skills introduction]",
-        captions: [
-          { id: "skills-highlight", text: "[EDIT ME: skill highlight]" }
+          { id: "reading", label: "READING", caption: "I read to slow down and escape into other worlds.", position: .18, anchor: { x: 0, y: -168 } },
+          { id: "singing", label: "SINGING", caption: "I sing for fun, and it goes well with my years of piano.", position: .38, anchor: { x: 0, y: -168 } },
+          { id: "drawing", label: "DRAWING", caption: "I draw to relax and to bring my ideas to life.", position: .58, anchor: { x: 0, y: -168 } },
+          { id: "coding", label: "CODING", caption: "I build websites with HTML, CSS, JavaScript and Git.", position: .78, anchor: { x: 0, y: -168 } }
         ],
-        items: [
-          { id: "skill-one", title: "[EDIT ME: skill 1]", icon: "skill", position: .12, facts: [], description: "[EDIT ME: add a short note about this skill]" },
-          { id: "skill-two", title: "[EDIT ME: skill 2]", icon: "skill", position: .27, facts: [], description: "[EDIT ME: add a short note about this skill]" },
-          { id: "skill-html", title: "HTML", icon: "skill", position: .42, facts: [], description: "[EDIT ME: add a short note about this skill]" },
-          { id: "skill-css", title: "CSS", icon: "skill", position: .57, facts: [], description: "[EDIT ME: add a short note about this skill]" },
-          { id: "skill-javascript", title: "JavaScript", icon: "skill", position: .72, facts: [], description: "[EDIT ME: add a short note about this skill]" },
-          { id: "skill-git", title: "Git", icon: "skill", position: .87, facts: [], description: "[EDIT ME: add a short note about this skill]" }
+        captionObjects: [
+          {
+            id: "personal-exit",
+            captionKey: "exitCaption",
+            position: 2530 / 2700,
+            anchor: { x: 55, y: -220 }
+          }
         ]
-      },
-      {
-        id: "contact",
-        title: "Get in touch",
-        facts: [],
-        note: "[EDIT ME: add a closing line]",
-        captions: [
-          { id: "contact-caption", text: "[EDIT ME: closing message]" }
-        ],
-        items: []
       }
-    ],
-    contact: {
-      githubUrl: "[EDIT ME: replace with your GitHub profile URL]",
-      githubLabel: "[EDIT ME: add your GitHub profile URL]",
-      email: ""
-    }
+    ]
   };
 })();
